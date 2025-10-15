@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕵️ Spyfall Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(86, 171, 47, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+        }
+        
+        .papel-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            animation: pulse 0.5s ease;
+        }
+        
+        .papel-card.spyfall {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .papel-card.lugar {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .papel-card h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .papel-card p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .info-text {
+            text-align: center;
+            color: #7f8c8d;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .game-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .game-info span {
+            display: inline-block;
+            margin: 0 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela Inicial -->
+        <div id="tela-inicial">
+            <h1>🕵️ SPYFALL 🕵️</h1>
+            <p class="subtitle">Descubra quem é o espião!</p>
+            
+            <div id="error-container"></div>
+            
+            <div class="input-group">
+                <label for="jogadores">Número de Jogadores:</label>
+                <input type="number" id="jogadores" value="5" min="3" max="20">
+            </div>
+            
+            <div class="input-group">
+                <label for="spyfalls">Número de Spyfalls:</label>
+                <input type="number" id="spyfalls" value="1" min="1" max="5">
+            </div>
+            
+            <button class="btn-primary" onclick="gerarPartida()">
+                🎮 GERAR PARTIDA
+            </button>
+        </div>
+        
+        <!-- Tela Visualização -->
+        <div id="tela-visualizacao" class="hidden">
+            <h1>🕵️ SPYFALL 🕵️</h1>
+            <div class="game-info">
+                <span>👥 Jogadores: <span id="info-jogadores">0</span></span>
+                <span>🕵️ Spyfalls: <span id="info-spyfalls">0</span></span>
+            </div>
+            
+            <button class="btn-info" onclick="visualizarJogador()">
+                👁️ VISUALIZAR JOGADOR <span id="numero-jogador">1</span>
+            </button>
+            
+            <button class="btn-warning" onclick="novaPartida()">
+                🔄 Nova Partida
+            </button>
+        </div>
+        
+        <!-- Tela Papel -->
+        <div id="tela-papel" class="hidden">
+            <h1>JOGADOR <span id="jogador-numero">1</span></h1>
+            
+            <div id="papel-container"></div>
+            
+            <button id="btn-proximo" class="btn-success" onclick="proximoJogador()">
+                ▶️ PRÓXIMO
+            </button>
+            
+            <button id="btn-finalizar" class="btn-success hidden" onclick="finalizarDistribuicao()">
+                ✅ INICIAR JOGO
+            </button>
+        </div>
+        
+        <!-- Tela Final -->
+        <div id="tela-final" class="hidden">
+            <h1>🎮 JOGO INICIADO! 🎮</h1>
+            <div class="info-text">
+                <p style="font-size: 1.2em; margin: 30px 0; color: #2c3e50;">
+                    Todos os jogadores já conhecem seus papéis!<br><br>
+                    Agora comecem a fazer perguntas uns aos outros<br>
+                    para descobrir quem é o Spyfall!<br><br>
+                    Boa sorte! 🍀
+                </p>
+            </div>
+            
+            <button class="btn-primary" onclick="novaPartida()">
+                🔄 NOVA PARTIDA
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        let jogadorAtual = 1;
+        let totalJogadores = 0;
+        let totalSpyfalls = 0;
+        
+        function mostrarTela(tela) {
+            document.querySelectorAll('.container > div').forEach(div => {
+                div.classList.add('hidden');
+            });
+            document.getElementById(tela).classList.remove('hidden');
+        }
+        
+        function mostrarErro(mensagem) {
+            const errorContainer = document.getElementById('error-container');
+            errorContainer.innerHTML = `<div class="error">${mensagem}</div>`;
+            setTimeout(() => {
+                errorContainer.innerHTML = '';
+            }, 3000);
+        }
+        
+        async function gerarPartida() {
+            const jogadores = parseInt(document.getElementById('jogadores').value);
+            const spyfalls = parseInt(document.getElementById('spyfalls').value);
+            
+            try {
+                const response = await fetch('/gerar-partida', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ jogadores, spyfalls })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    mostrarErro(data.error);
+                    return;
+                }
+                
+                totalJogadores = data.jogadores_total;
+                totalSpyfalls = data.spyfalls_total;
+                jogadorAtual = 1;
+                
+                document.getElementById('info-jogadores').textContent = totalJogadores;
+                document.getElementById('info-spyfalls').textContent = totalSpyfalls;
+                document.getElementById('numero-jogador').textContent = jogadorAtual;
+                
+                mostrarTela('tela-visualizacao');
+            } catch (error) {
+                mostrarErro('Erro ao gerar partida!');
+            }
+        }
+        
+        async function visualizarJogador() {
+            try {
+                const response = await fetch(`/ver-jogador/${jogadorAtual}`);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    mostrarErro(data.error);
+                    return;
+                }
+                
+                document.getElementById('jogador-numero').textContent = data.jogador;
+                
+                const papelContainer = document.getElementById('papel-container');
+                const classe = data.is_spyfall ? 'spyfall' : 'lugar';
+                const emoji = data.is_spyfall ? '🕵️' : '📍';
+                const mensagem = data.is_spyfall 
+                    ? 'Você é o Spyfall!<br>Descubra o lugar sem ser descoberto!'
+                    : 'Este é o seu lugar!<br>Descubra quem é o Spyfall!';
+                
+                papelContainer.innerHTML = `
+                    <div class="papel-card ${classe}">
+                        <h2>${emoji}</h2>
+                        <p style="font-size: 2em; font-weight: bold; margin: 20px 0;">${data.papel}</p>
+                        <p style="font-size: 0.9em; opacity: 0.9;">${mensagem}</p>
+                    </div>
+                `;
+                
+                // Mostrar botão correto
+                if (jogadorAtual < totalJogadores) {
+                    document.getElementById('btn-proximo').classList.remove('hidden');
+                    document.getElementById('btn-finalizar').classList.add('hidden');
+                } else {
+                    document.getElementById('btn-proximo').classList.add('hidden');
+                    document.getElementById('btn-finalizar').classList.remove('hidden');
+                }
+                
+                mostrarTela('tela-papel');
+            } catch (error) {
+                mostrarErro('Erro ao ver jogador!');
+            }
+        }
+        
+        function proximoJogador() {
+            jogadorAtual++;
+            document.getElementById('numero-jogador').textContent = jogadorAtual;
+            mostrarTela('tela-visualizacao');
+        }
+        
+        function finalizarDistribuicao() {
+            mostrarTela('tela-final');
+        }
+        
+        async function novaPartida() {
+            await fetch('/reset');
+            jogadorAtual = 1;
+            totalJogadores = 0;
+            totalSpyfalls = 0;
+            mostrarTela('tela-inicial');
+        }
+    </script>
+</body>
+</html>
